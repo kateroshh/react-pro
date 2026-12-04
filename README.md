@@ -1,75 +1,25 @@
-# React + TypeScript + Vite
+# LESSON-1 — Домашнее задание: Архитектура React-приложений
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ветка: lesson-1
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm ci && npm run dev npm run build
 
-## React Compiler
+## Чеклист
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [x] Проект запускается без ошибок — 1 балл.
+- [x] Структура соответствует FSD — 1 балл.
+- [x] Настроены ESLint и Prettier с конфигурацией, отражающей принципы FSD, — 1
+      балл.
+- [x] Типизация и структура — 1 балл.
+- [x] Компонент TaskCard с правильной презентационной логикой — 1 балл.
+- [x] Стили через .module.css — 1 балл. Хук корректно реализует фильтрацию и
+      удаление — 1 балл.
+- [x] Компонент TaskList правильно отображает отфильтрованные задачи — 1 балл.
+- [x] Используется state-хук и проброс пропсов — 1 балл.
+- [x] Страница и виджет работают корректно — 1 балл.
+- [x] Читаемый, чистый и модульный код — 1 балл.
+- [x] Вынесите кнопку фильтрации в shared-компонент (1 балл)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Не сделано / вопросы
