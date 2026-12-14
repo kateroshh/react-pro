@@ -1,24 +1,23 @@
-// features/taskList/model/useTasks.ts
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import type { Task } from 'entities/task/model/types';
+import { useGetTasksQuery } from 'entities/task';
 
 export type Filter = 'all' | 'completed' | 'incomplete';
 
-const initialTasks: Task[] = [
-  { id: '1', title: 'Сделать домашнюю работу 1', completed: true },
-  { id: '2', title: 'Сделать PR домашней работы 1', completed: false },
-  { id: '3', title: 'Получить 12 баллов', completed: false },
-  { id: '4', title: 'Радоваться', completed: false },
-];
-
-export function useTasks(initial: Task[] = initialTasks): {
-  tasks: Task[];
-  filter: Filter;
-  setFilter: (f: Filter) => void;
-  removeTask: (id: string) => void;
-} {
-  const [tasks, setTasks] = useState<Task[]>(initial);
+export function useTasks() {
+  const { data, isLoading, error } = useGetTasksQuery();
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [filter, setFilter] = useState<Filter>('all');
+  const isInitialized = useRef(false);
+
+  // Копируем загруженные задачи в локальный стейт один раз через useEffect
+  useEffect(() => {
+    if (data && !isInitialized.current) {
+      isInitialized.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTasks(data);
+    }
+  }, [data]);
 
   const filteredTasks = useMemo(() => {
     if (filter === 'completed') return tasks.filter((task) => task.completed);
@@ -26,7 +25,7 @@ export function useTasks(initial: Task[] = initialTasks): {
     return tasks;
   }, [tasks, filter]);
 
-  const removeTask = useCallback((id: string) => {
+  const removeTask = useCallback((id: number) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
   }, []);
 
@@ -35,5 +34,7 @@ export function useTasks(initial: Task[] = initialTasks): {
     filter,
     setFilter,
     removeTask,
+    isLoading,
+    error,
   };
 }
