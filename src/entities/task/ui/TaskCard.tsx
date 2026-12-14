@@ -4,11 +4,10 @@ import styles from './TaskCard.module.css';
 
 type Props = {
   task: Task;
-  onRemove?: (id: string) => void;
+  onRemove?: (id: number) => void;
 };
 
 export const TaskCard = memo(function TaskCard({ task, onRemove }: Props) {
-  console.log('Render TaskCard:', task.id);
   return (
     <div className={`${styles.card} ${task.completed ? styles.completed : ''}`}>
       <div className={styles.content}>

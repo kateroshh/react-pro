@@ -10,7 +10,15 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 export function TaskList() {
-  const { tasks, filter, setFilter, removeTask } = useTasks();
+  const { tasks, filter, setFilter, removeTask, isLoading, error } = useTasks();
+
+  if (isLoading) {
+    return <p className={styles.empty}>Загрузка задач...</p>;
+  }
+
+  if (error) {
+    return <p className={styles.empty}>Не удалось загрузить задачи</p>;
+  }
 
   return (
     <div className={styles.container}>
